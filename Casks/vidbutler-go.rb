@@ -1,12 +1,12 @@
 cask "vidbutler-go" do
-  version "6.0.0"
+  version "6.0.2"
 
   on_arm do
-    sha256 "2cf8ce73b83b0697a616a0a70e1b7987c013b363141520732095962344470b65"
+    sha256 "23379381a9323af438a5adcae1866240441233b396912952642a442541425335"
     url "https://github.com/Shawshank01/VidButler-GO/releases/download/v#{version}/VidButler-mac-arm64-#{version}.dmg"
   end
   on_intel do
-    sha256 "29748af131cae1f7d5ca5e882f7e7684b704ecae8d6cd60723ec34c3ce3ce3d2"
+    sha256 "237366d3f2b5f6dec0d3e1a3ea90b0fc7b78dd5b6d8a4a32e783fc6d9b94971b"
     url "https://github.com/Shawshank01/VidButler-GO/releases/download/v#{version}/VidButler-mac-x64-#{version}.dmg"
   end
 
@@ -24,4 +24,17 @@ cask "vidbutler-go" do
     run "/usr/bin/xattr",
         args: ["-dr", "com.apple.quarantine", "{{appdir}}/VidButler Go.app"]
   end
+
+  profile_dir = "~/Library/Application Support/VidButler-Go"
+  bundle_id = "de.michifumi.vidbutler.go"
+  zap trash: [
+        "#{profile_dir}/.settings-*",
+        "#{profile_dir}/tool-data",
+        "#{profile_dir}/user-settings.json",
+        "~/Library/Caches/#{bundle_id}",
+        "~/Library/Preferences/#{bundle_id}.plist",
+        "~/Library/Saved Application State/#{bundle_id}.savedState",
+        "~/Library/WebKit/#{bundle_id}",
+      ],
+      rmdir: profile_dir
 end
