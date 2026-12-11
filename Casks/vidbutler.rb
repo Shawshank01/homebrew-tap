@@ -1,12 +1,12 @@
 cask "vidbutler" do
-  version "5.4.1"
+  version "5.4.2"
 
   on_arm do
-    sha256 "0a988a7d97e547e05ee73a8f695155728b43aa113a206c5ffb893ff766c6e459"
+    sha256 "5e0dd0e0524e75c713ef85c9e9a05a647496c101d65f23203b2c328ab54e9fcc"
     url "https://github.com/Shawshank01/VidButler/releases/download/v#{version}/VidButler-mac-arm64-#{version}.dmg"
   end
   on_intel do
-    sha256 "0da53bd66f22e8b29ce2f0a6b759ddbb7763101a75bcc678fc082c7365e43875"
+    sha256 "26989a8c5f5e0d4171f05842713264128cecce04298e9b859369421d388f08ee"
     url "https://github.com/Shawshank01/VidButler/releases/download/v#{version}/VidButler-mac-x64-#{version}.dmg"
   end
 
